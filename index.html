@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A satisfying hand-tracking soft physics canvas app made with HTML, CSS, vanilla JavaScript, and MediaPipe Tasks Vision."
+    />
+    <title>Slime Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-dark">
+    <main class="app-shell">
+      <video id="cameraFeed" class="camera-feed" autoplay playsinline muted></video>
+      <canvas id="stage" aria-label="Hand tracking soft physics canvas"></canvas>
+
+      <header class="topbar" aria-label="앱 설정">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span>Slime Studio</span>
+        </div>
+
+        <div class="controls">
+          <label class="control">
+            <span>모드</span>
+            <select id="modeSelect">
+              <option value="slime">슬라임</option>
+              <option value="wubble">왁뿌볼</option>
+            </select>
+          </label>
+
+          <label class="control range-control">
+            <span>강도</span>
+            <input id="forceRange" type="range" min="0" max="2" step="1" value="1" aria-label="인터랙션 강도" />
+            <output id="forceLabel">Normal</output>
+          </label>
+
+          <button id="themeButton" type="button" title="배경 모드 전환">Light</button>
+          <button id="resetButton" type="button" title="도형 다시 생성">리셋</button>
+          <button id="fullscreenButton" type="button" title="전체 화면 열기">전체 화면</button>
+        </div>
+      </header>
+
+      <section id="permissionPanel" class="permission-panel" aria-live="polite">
+        <p class="eyebrow">INTERACTIVE SOFT FIELD</p>
+        <h1>손끝으로<br />슬라임을 만져보세요</h1>
+        <p>슬라임은 양손으로 늘리고, 왁뿌볼은 빠르게 쳐서 부숴 보세요.</p>
+        <button id="startButton" type="button">카메라 시작</button>
+        <small>
+          영상은 브라우저 안에서만 처리됩니다. 시작 전에는 마우스나 터치로도 체험할 수 있어요.
+        </small>
+      </section>
+
+      <aside class="status-strip" aria-live="polite">
+        <span id="trackingStatus">카메라 대기 중</span>
+        <span id="fpsMeter">-- FPS</span>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
